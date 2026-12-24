@@ -1,0 +1,96 @@
+﻿<Window x:Class="ChudoObuvApp.Windows.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ChudoObuvApp"
+        mc:Ignorable="d"
+        Title="Каталог" Height="700" Width="850">
+    <Window.Resources>
+        <local:ImgConverter x:Key="ImgConv"/>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#D2F6E7">
+            <TextBlock Name="UserNameBlock" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="30" Margin="10, 0,30,0"/>
+        </Border>
+        
+
+        <Grid Grid.Row="1" Name="SearSortFilt" Background="#D2F6E7">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Поиск:"  Grid.Column="0" VerticalAlignment="Center" Margin="15, 0"/>
+            <TextBox Grid.Column="1" Name="SearchBox" Height="30" Width="170" TextChanged="SearchBox_TextChanged" />
+            <TextBlock Text="Категория:" Grid.Column="2" VerticalAlignment="Center" Margin="15, 0"/>
+            <ComboBox Name="FiltrCBox" Height="30" Width="140" Grid.Column="3" SelectionChanged="FiltrCBox_SelectionChanged" />
+            <TextBlock Text="Сортировка:" Grid.Column="4" VerticalAlignment="Center" Margin="15, 15"/>
+            <ComboBox Name="SortCBox" Height="30" Width="160" Grid.Column="5" SelectionChanged="SortCBox_SelectionChanged" />
+        </Grid>
+        
+        
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl Name="ProductList" >
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#000000" BorderThickness="2" CornerRadius="12" Margin="10,5" Tag="{Binding id_товара}">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding НаличиеТекст}" Value="Мало">
+                                            <Setter Property="Background" Value="{StaticResource DefProductColor}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Grid >
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="100" Height="100" Margin=" 15, 0">
+                                    <Image Source="{Binding изображение, Converter={StaticResource ImgConv}}"/>
+                                </Border>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Margin="0, 10, 0, 0" FontWeight="SemiBold">
+                                        <Run Text="{Binding Производства.производство}"/>
+                                        <Run Text=" | "/>
+                                        <Run Text="{Binding наименование_товара}"/>
+
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Категории.категория}" Margin="0, 5, 0, 5"/>
+                                    <TextBlock Text="{Binding НаличиеТекст}" Margin="0, 0, 0, 5"/>
+                                    <TextBlock Text="{Binding состав}" TextWrapping="Wrap" Margin="0, 0, 0, 10"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Vertical">
+                                    <TextBlock Margin="15" Text="Цена:"/>
+                                    <TextBlock Margin="10" Text="{Binding цена, StringFormat= C2, ConverterCulture=ru-RU}"/>
+
+                                </StackPanel>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+
+        </ScrollViewer>
+        <Border Grid.Row="3" Background="#D2F6E7">
+            <Button Name="LogOutBtn" Click="LogOut_Click" HorizontalAlignment="Right" Width="80" Height="40" Margin="0, 0, 20, 0" Content="Выйти" ></Button>
+        </Border>
+              
+    </Grid>
+</Window>

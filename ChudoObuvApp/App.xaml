@@ -1,0 +1,29 @@
+﻿<Application x:Class="ChudoObuvApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ChudoObuvApp"
+             StartupUri="Windows/AuthWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="AddBackColor" Color="#D2F6E7"/>
+        <SolidColorBrush x:Key="FocusColor" Color="#70B2AF"/>
+        <SolidColorBrush x:Key="DefProductColor" Color="#FF8080"/>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Calibri"></Setter>
+            <Setter Property="FontSize" Value="15"></Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Calibri"></Setter>
+            <Setter Property="FontSize" Value="15"></Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="Calibri"></Setter>
+            <Setter Property="FontSize" Value="15"></Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Calibri"></Setter>
+            <Setter Property="FontSize" Value="15"></Setter>
+            <Setter Property="Background" Value="#70B2AF"></Setter>
+            <Setter Property="BorderBrush" Value="#40FFFFFF"></Setter>
+        </Style>
+    </Application.Resources>
+</Application>

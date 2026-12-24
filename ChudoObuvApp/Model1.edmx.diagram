@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="23572a771b734ca4bf569440f5935ef6" Name="Diagram1">
+        <EntityTypeShape EntityType="ChudoObuvModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Заказы" Width="1.5" PointX="5.25" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Категории" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Подкатегории" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Пользователи" Width="1.5" PointX="3" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Производства" Width="1.5" PointX="0.75" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Размеры" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Роли" Width="1.5" PointX="0.75" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Состав_заказа" Width="1.5" PointX="7.5" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Товары" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ChudoObuvModel.Товары_на_складе" Width="1.5" PointX="5.25" PointY="1.625" IsExpanded="true" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Заказы_Пользователи" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Состав_заказа_Заказы" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Товары_Категории" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Товары_Подкатегории" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Пользователи_Роли" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Товары_Производства" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Товары_на_складе_Размеры" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Состав_заказа_Товары_на_складе" ManuallyRouted="false" />
+        <AssociationConnector Association="ChudoObuvModel.FK_Товары_на_складе_Товары" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
