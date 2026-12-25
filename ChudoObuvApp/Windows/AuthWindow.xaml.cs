@@ -29,26 +29,40 @@ namespace ChudoObuvApp.Windows
 
         private void AuthBtn_Click(object sender, RoutedEventArgs e)
         {
-            string login = LoginBox.Text;
+            try
+            {
+                string login = LoginBox.Text;
+                var user = _db.Пользователи.Where(u => u.логин == login).FirstOrDefault();
 
-            var user = _db.Пользователи.Where(u => u.логин == login).FirstOrDefault();
-        
-            if(user == null)
-            {
-                _mh.ShowError("Введен не правильный логин");
-            }
-            else
-            {
+                if (user == null)
+                {
+                    _mh.ShowError("Введен не правильный логин");
+                    return;
+                }
+
                 App.CurrentUser = user;
                 new ProductWindow().Show();
                 Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при авторизации:\n{ex.Message}\n\n{ex.StackTrace}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         private void Guest_Click(object sender, RoutedEventArgs e)
         {
-            new ProductWindow().Show();
-            Close();
+            try
+            {
+                new ProductWindow().Show();
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при открытии каталога:\n{ex.Message}\n\n{ex.StackTrace}",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
