@@ -4,6 +4,8 @@ namespace ChudoObuvApp
 {
     public partial class Товары
     {
+        public int СкидкаПроцент { get; set; }
+
         public int ОбщееКоличество
         {
             get
@@ -18,10 +20,33 @@ namespace ChudoObuvApp
         {
             get
             {
-                if (ОбщееКоличество <= 3)
+                if (ОбщееКоличество <= 5)
                     return "Мало";
-                else
-                    return "Много";
+                return "Много";
+            }
+        }
+
+        public bool ТребуетПодсветки
+        {
+            get
+            {
+                return ОбщееКоличество <= 3;
+            }
+        }
+
+        public int ЦенаСоСкидкой
+        {
+            get
+            {
+                return цена * (100 - СкидкаПроцент) / 100;
+            }
+        }
+
+        public bool ЕстьСкидка
+        {
+            get
+            {
+                return СкидкаПроцент > 0;
             }
         }
     }

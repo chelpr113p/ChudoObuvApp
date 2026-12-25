@@ -1,25 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 
 namespace ChudoObuvApp.Helpers
 {
-    public class MessageHelper
+    public static class MessageHelper
     {
-        public void ShowInfo(string message)
+        public static void ShowInfo(string message)
         {
-            MessageBox.Show(message, "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(message, "Чудо Обувь — Информация", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-        public void ShowError(string message)
+
+        public static void ShowError(string message)
         {
-            MessageBox.Show(message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(message, "Чудо Обувь — Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
         }
-        public void ShowWarning(string message)
+
+        public static void ShowWarning(string message)
         {
-            MessageBox.Show(message, "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(message, "Чудо Обувь — Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        public static bool Confirm(string message)
+        {
+            return MessageBox.Show(message, "Чудо Обувь — Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes;
         }
     }
 }

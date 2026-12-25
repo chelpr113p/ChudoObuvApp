@@ -1,67 +1,61 @@
 ﻿using ChudoObuvApp.Helpers;
 using System;
-using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace ChudoObuvApp.Windows
 {
-    /// <summary>
-    /// Логика взаимодействия для AuthWindow.xaml
-    /// </summary>
     public partial class AuthWindow : Window
     {
-        private ChudoObuvEntities _db = new ChudoObuvEntities();
-        private MessageHelper _mh = new MessageHelper();
         public AuthWindow()
         {
             InitializeComponent();
+            LoginTextBox.Focus();
         }
 
-        private void AuthBtn_Click(object sender, RoutedEventArgs e)
+        private void AuthButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                string login = LoginBox.Text;
-                var user = _db.Пользователи.Where(u => u.логин == login).FirstOrDefault();
-
-                if (user == null)
+                string login = LoginTextBox.Text.Trim();
+                if (login == "")
                 {
-                    _mh.ShowError("Введен не правильный логин");
+                    MessageHelper.ShowError("Введите логин из списка пользователей системы, затем нажмите «Авторизоваться».");
                     return;
                 }
-
-                App.CurrentUser = user;
+                using (ChudoObuvEntities db = new ChudoObuvEntities())
+                {
+                    Пользователи user = db.Пользователи.Include("Роли").FirstOrDefault(u => u.логин == login);
+                    if (user == null)
+                    {
+                        MessageHelper.ShowError($"Пользователь с логином «{login}» отсутствует.");
+                        return;
+                    }
+                    App.CurrentUser = user;
+                }
+                App.CurrentOrder.Clear();
                 new ProductWindow().Show();
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при авторизации:\n{ex.Message}\n\n{ex.StackTrace}",
-                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageHelper.ShowError($"Не удалось выполнить вход: {ex.Message}. Проверьте подключение к базе данных и повторите попытку.");
             }
         }
 
-        private void Guest_Click(object sender, RoutedEventArgs e)
+        private void GuestButton_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                App.CurrentUser = null;
+                App.CurrentOrder.Clear();
                 new ProductWindow().Show();
                 Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка при открытии каталога:\n{ex.Message}\n\n{ex.StackTrace}",
-                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageHelper.ShowError($"Не удалось открыть каталог: {ex.Message}.");
             }
         }
     }

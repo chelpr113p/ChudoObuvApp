@@ -74,6 +74,22 @@
       <DependentUpon>AuthWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Helpers\MessageHelper.cs" />
+    <Compile Include="Helpers\CatalogHelper.cs" />
+    <Compile Include="Helpers\OrderPosition.cs" />
+    <Compile Include="Helpers\OrderView.cs" />
+    <Compile Include="Helpers\SizeOption.cs" />
+    <Compile Include="Windows\ProductDetailsWindow.xaml.cs">
+      <DependentUpon>ProductDetailsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\OrderWindow.xaml.cs">
+      <DependentUpon>OrderWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\OrdersListWindow.xaml.cs">
+      <DependentUpon>OrdersListWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\OrderEditWindow.xaml.cs">
+      <DependentUpon>OrderEditWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ImgConverter.cs" />
     <Compile Include="Model1.cs">
       <AutoGen>True</AutoGen>
@@ -137,6 +153,22 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Windows\ProductDetailsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\OrderWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\OrdersListWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\OrderEditWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model1.Context.cs">
@@ -195,6 +227,7 @@
     </Content>
     <Resource Include="Res\picture.png" />
     <Resource Include="Res\icon.ico" />
+    <Resource Include="Res\Logo.png" />
     <Resource Include="Res\IMG_KB_164811.png" />
     <Resource Include="Res\IMG_KB_164816.png" />
     <Resource Include="Res\IMG_KB_185501.png" />

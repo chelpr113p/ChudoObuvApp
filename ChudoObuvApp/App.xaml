@@ -7,23 +7,43 @@
         <SolidColorBrush x:Key="AddBackColor" Color="#D2F6E7"/>
         <SolidColorBrush x:Key="FocusColor" Color="#70B2AF"/>
         <SolidColorBrush x:Key="DefProductColor" Color="#FF8080"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+
         <Style TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Calibri"></Setter>
-            <Setter Property="FontSize" Value="15"></Setter>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="15"/>
         </Style>
         <Style TargetType="TextBox">
-            <Setter Property="FontFamily" Value="Calibri"></Setter>
-            <Setter Property="FontSize" Value="15"></Setter>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="15"/>
         </Style>
         <Style TargetType="ComboBox">
-            <Setter Property="FontFamily" Value="Calibri"></Setter>
-            <Setter Property="FontSize" Value="15"></Setter>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
         </Style>
         <Style TargetType="Button">
-            <Setter Property="FontFamily" Value="Calibri"></Setter>
-            <Setter Property="FontSize" Value="15"></Setter>
-            <Setter Property="Background" Value="#70B2AF"></Setter>
-            <Setter Property="BorderBrush" Value="#40FFFFFF"></Setter>
+            <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Background" Value="#70B2AF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
         </Style>
     </Application.Resources>
 </Application>

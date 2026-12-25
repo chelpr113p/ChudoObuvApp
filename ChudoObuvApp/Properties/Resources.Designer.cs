@@ -67,5 +67,13 @@ namespace ChudoObuvApp.Properties
                 resourceCulture = value;
             }
         }
+
+        internal static string Логини
+        {
+            get
+            {
+                return ResourceManager.GetString("Логини", resourceCulture);
+            }
+        }
     }
 }
